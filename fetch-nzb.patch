@@ -1,0 +1,33 @@
+--- a/medusa/history.py
++++ b/medusa/history.py
+@@ -156,10 +156,10 @@
+             provider_type = 'unknown'
+ 
+         if (search_result.result_type == 'torrent' and search_result.hash) \
+-                or (search_result.result_type == 'nzb' and search_result.nzb_id):
++                or (search_result.result_type in ('nzb', 'nzbdata') and search_result.nzb_id):
+             if search_result.result_type == 'torrent':
+                 info_hash = search_result.hash.lower()
+-            elif search_result.result_type == 'nzb':
++            elif search_result.result_type in ('nzb', 'nzbdata'):
+                 info_hash = search_result.nzb_id
+             client_status = ClientStatusEnum.SNATCHED.value
+ 
+--- a/medusa/search/core.py
++++ b/medusa/search/core.py
+@@ -136,7 +136,15 @@
+ 
+         if not nzb_data:
+             log.warning('Error trying to get the nzb data from provider binsearch, no data returned')
++            return False
++
++    if result.result_type == u'nzb' and app.NZB_METHOD in (u'sabnzbd', u'nzbget'):
++        nzb_data = result.provider.get_content(result.url) if result.provider.login() else None
++        if not nzb_data:
++            log.warning(u'Error trying to get the nzb data from provider {0}, no data returned', result.provider.name)
+             return False
++        result.result_type = u'nzbdata'
++        result.extra_info.append(nzb_data)
+ 
+     # NZBs can be sent straight to SAB or saved to disk
+     if result.result_type in (u'nzb', u'nzbdata'):
