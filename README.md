@@ -19,7 +19,7 @@ by digest.
 
 | Path | What it is |
 | --- | --- |
-| `Dockerfile` | The image, from Medusa's own pinned by tag and digest |
+| `Dockerfile` | The image, from Medusa's own pinned by tag and digest, starting Medusa itself as uid and gid 1000 unless it is run as another user |
 | `fetch-nzb.patch` | The change to Medusa's `medusa/search/core.py` and `medusa/history.py`, applied with `patch --forward` in a build stage, so a Medusa whose code it no longer fits fails the build |
 | `NOTICE.md` | What the image changes in Medusa, copied into the image beside Medusa's own licence |
 
