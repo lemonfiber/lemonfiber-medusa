@@ -18,4 +18,5 @@ COPY --from=patched /patched/ /app/medusa/
 COPY NOTICE.md /app/medusa/NOTICE.md
 RUN ln -s /config/Session.cfg /app/medusa/Session.cfg
 ENV MEDUSA_COMMIT_BRANCH=master
-ENTRYPOINT ["/bin/sh", "-c", "if [ \"$(id -u)\" -eq 0 ]; then exec /init; fi; exec python3 /app/medusa/start.py --nolaunch --datadir /config"]
+USER 1000:1000
+ENTRYPOINT ["python3", "/app/medusa/start.py", "--nolaunch", "--datadir", "/config"]
