@@ -16,3 +16,6 @@ RUN patch -p1 --forward --fuzz=0 --no-backup-if-mismatch < /fetch-nzb.patch \
 FROM lscr.io/linuxserver/medusa:v1.0.27-ls300@sha256:b1fbd7a9eb699eed4873b9d8325bbff2981d673e26935093c0f8a4c12dca9de0
 COPY --from=patched /patched/ /app/medusa/
 COPY NOTICE.md /app/medusa/NOTICE.md
+RUN ln -s /config/Session.cfg /app/medusa/Session.cfg
+ENV MEDUSA_COMMIT_BRANCH=master
+ENTRYPOINT ["/bin/sh", "-c", "if [ \"$(id -u)\" -eq 0 ]; then exec /init; fi; exec python3 /app/medusa/start.py --nolaunch --datadir /config"]
