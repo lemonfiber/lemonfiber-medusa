@@ -11,7 +11,7 @@ with, as it does for a job sent by its address. A release whose NZB cannot be fe
 not sent.
 
 This repository builds `ghcr.io/lemonfiber/medusa`. You do not run it yourself:
-[`plugin-medusa`](https://github.com/lemonfiber/plugin-medusa) runs it as the upstream its
+[`lemonfiber-plugins/medusa`](https://github.com/lemonfiber-plugins/medusa) runs it as the upstream its
 adapter speaks lemonfiber's `library.curate` and `indexer.pull` contracts for, and pins it
 by digest.
 
@@ -26,9 +26,9 @@ by digest.
 ## How it is published
 
 Every commit on `main` that changes what the image is built from builds `linux/amd64`
-and `linux/arm64` under one index, tagged `main-<commit>`, and moves `plugin-medusa`'s pin
+and `linux/arm64` under one index, tagged `main-<commit>`, and moves `lemonfiber-plugins/medusa`'s pin
 to it on a pull request there. The release train never tags this repository:
-`plugin-medusa`'s release pins the image its `main` holds. The specification has the
+`lemonfiber-plugins/medusa`'s release pins the image its `main` holds. The specification has the
 details: [`30-repos/lemonfiber-medusa.md`](https://github.com/lemonfiber/spec/blob/main/30-repos/lemonfiber-medusa.md).
 
 ## Contributing and security
