@@ -10,7 +10,7 @@
 ## What this repo is
 
 The image of the offered television curator: `ghcr.io/lemonfiber/medusa`, which
-`plugin-medusa` runs as its upstream (`OPS-R93`). See the spec:
+`lemonfiber-plugins/medusa` runs as its upstream (`OPS-R93`). See the spec:
 [`30-repos/lemonfiber-medusa.md`](https://github.com/lemonfiber/spec/blob/main/30-repos/lemonfiber-medusa.md).
 
 ## The rules you cannot break
@@ -30,7 +30,7 @@ The image of the offered television curator: `ghcr.io/lemonfiber/medusa`, which
   and the date it was changed, and goes into the image beside Medusa's `COPYING.txt`:
   change it with the patch.
 - **Every base image is pinned by tag and digest** (ADR-0025). The last `FROM` is Medusa's,
-  and its tag is the `built_on.release` `plugin-medusa`'s manifest declares.
-- **The manifest is `plugin-medusa`'s.** Its posture, its recordings and its adapter live
+  and its tag is the `built_on.release` `lemonfiber-plugins/medusa`'s manifest declares.
+- **The manifest is `lemonfiber-plugins/medusa`'s.** Its posture, its recordings and its adapter live
   there, and a change here is proved against that manifest's `main`.
 - **No Python of our own here.** Every check is spec's shared workflows'.
