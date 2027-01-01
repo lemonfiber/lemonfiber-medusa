@@ -4,7 +4,7 @@
 
 FROM lscr.io/linuxserver/medusa:v1.0.27-ls300@sha256:b1fbd7a9eb699eed4873b9d8325bbff2981d673e26935093c0f8a4c12dca9de0 AS upstream
 
-FROM alpine:3.24.4@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf AS patched
+FROM alpine:3.25.1@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e AS patched
 RUN apk add --no-cache patch
 COPY --from=upstream /app/medusa/medusa /app/medusa/medusa
 COPY fetch-nzb.patch /fetch-nzb.patch
